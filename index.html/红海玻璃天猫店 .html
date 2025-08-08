@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>红海玻璃旗舰店 - 天猫Tmall</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+    
+    <!-- 配置Tailwind自定义颜色 -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        tmall: '#FF4400', // 天猫红
+                        primary: '#C41E3A', // 店铺主色调
+                        secondary: '#333333',
+                        light: '#F5F5F5',
+                        gray: {
+                            100: '#F7F7F7',
+                            200: '#EEEEEE',
+                            300: '#DFDFDF',
+                            400: '#B0B0B0',
+                            500: '#999999',
+                            600: '#666666',
+                            700: '#333333',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+    
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .content-auto {
+                content-visibility: auto;
+            }
+            .tmall-shadow {
+                box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            }
+            .tmall-card {
+                @apply bg-white rounded-md overflow-hidden tmall-shadow transition-all duration-200 hover:shadow-lg;
+            }
+            .tmall-btn {
+                @apply bg-tmall text-white font-medium rounded px-4 py-2 transition-all duration-200 hover:bg-tmall/90 active:bg-tmall/95;
+            }
+            .nav-underline {
+                @apply relative after:absolute after:bottom-0 after:left-0 after:h-0.5 after:w-0 after:bg-tmall after:transition-all after:duration-200 hover:after:w-full;
+            }
+            .scrollbar-hide::-webkit-scrollbar {
+                display: none;
+            }
+            .scrollbar-hide {
+                -ms-overflow-style: none;
+                scrollbar-width: none;
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-100 font-sans text-secondary">
+    <!-- 天猫顶部导航栏 -->
+    <header class="bg-white border-b border-gray-200 sticky top-0 z-50">
+        <!-- 顶部信息栏 -->
+        <div class="bg-gray-100 text-gray-600 text-xs py-2">
+            <div class="container mx-auto px-4 flex flex-wrap justify-between items-center">
+                <div class="flex space-x-6 mb-1 sm:mb-0">
+                    <a href="#" class="hover:text-tmall transition-colors">天猫首页</a>
+                    <a href="#" class="hover:text-tmall transition-colors">商家中心</a>
+                    <a href="#" class="hover:text-tmall transition-colors">天猫超市</a>
+                    <a href="#" class="hover:text-tmall transition-colors">品质保障</a>
+                </div>
+                <div class="flex space-x-6">
+                    <a href="#" class="hover:text-tmall transition-colors">请登录</a>
+                    <a href="#" class="hover:text-tmall transition-colors">免费注册</a>
+                    <a href="#" class="hover:text-tmall transition-colors">我的订单</a>
+                    <a href="#" class="hover:text-tmall transition-colors">购物车 <span class="text-tmall">0</span></a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 搜索区域 -->
+        <div class="container mx-auto px-4 py-4">
+            <div class="flex flex-col md:flex-row items-center">
+                <!-- 店铺Logo -->
+                <div class="mb-4 md:mb-0 md:mr-8">
+                    <a href="#" class="flex items-center">
+                        <img src="https://picsum.photos/id/104/80/80" alt="红海玻璃旗舰店Logo" class="w-16 h-16 object-contain mr-3">
+                        <div>
+                            <h1 class="text-xl font-bold text-primary">红海玻璃旗舰店</h1>
+                            <div class="flex items-center mt-1">
+                                <img src="https://img.alicdn.com/tfs/TB1K2T0z4v1gK0jSZFFXXb0sXXa-113-32.png" alt="天猫旗舰店标识" class="h-4">
+                            </div>
+                        </div>
+                    </a>
+                </div>
+                
+                <!-- 搜索框 -->
+                <div class="w-full md:flex-1">
+                    <div class="relative">
+                        <input type="text" placeholder="搜索店内商品" 
+                            class="w-full py-2 px-4 border-2 border-tmall focus:outline-none focus:ring-2 focus:ring-tmall/30 rounded">
+                        <button class="absolute right-0 top-0 h-full px-5 bg-tmall text-white hover:bg-tmall/90 transition-colors">
+                            <i class="fa fa-search"></i>
+                        </button>
+                    </div>
+                    <div class="flex flex-wrap gap-2 mt-2">
+                        <a href="#" class="text-gray-600 text-xs hover:text-tmall">玻璃花瓶</a>
+                        <a href="#" class="text-gray-600 text-xs hover:text-tmall">玻璃茶具</a>
+                        <a href="#" class="text-gray-600 text-xs hover:text-tmall">艺术玻璃</a>
+                        <a href="#" class="text-gray-600 text-xs hover:text-tmall">玻璃隔断</a>
+                        <a href="#" class="text-gray-600 text-xs hover:text-tmall">定制玻璃</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 店铺导航 -->
+        <div class="bg-white border-t border-gray-200">
+            <div class="container mx-auto px-4">
+                <nav class="flex overflow-x-auto scrollbar-hide py-3">
+                    <a href="#" class="nav-underline text-tmall font-medium px-4 whitespace-nowrap">首页</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">全部商品</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">装饰玻璃</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">实用玻璃器皿</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">建筑玻璃</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">定制专区</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">品牌故事</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">优惠活动</a>
+                    <a href="#" class="nav-underline text-gray-700 px-4 whitespace-nowrap">售后服务</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <main class="container mx-auto px-4 py-5">
+        <!-- 店铺轮播图 -->
+        <div class="mb-6 rounded overflow-hidden tmall-shadow">
+            <div class="relative h-[200px] sm:h-[300px] md:h-[400px]">
+                <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/757cd6c4bb5544fe9e887a7567e00aba.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=Ms69IRrB%2F2FzL5h72srbaVbKJBg%3D" 
+                     alt="红海玻璃旗舰店促销活动" 
+                     class="w-full h-full object-cover">
+                <div class="absolute bottom-3 left-0 right-0 flex justify-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-white"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+                    <span class="w-2.5 h-2.5 rounded-full bg-white/50"></span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 店铺公告和优惠券 -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-6">
+            <div class="tmall-card md:col-span-2 p-4">
+                <div class="flex items-start">
+                    <div class="bg-tmall text-white font-bold px-3 py-1 rounded text-sm mr-3">店铺公告</div>
+                    <div class="overflow-hidden relative h-8">
+                        <div class="animate-marquee">
+                            <p class="text-gray-700 mb-2">【新品上市】红海玻璃新款艺术花瓶系列已正式发售，限时8折优惠！</p>
+                            <p class="text-gray-700 mb-2">全场满199元免运费，满599元减50元，活动持续至本月底</p>
+                            <p class="text-gray-700">支持7天无理由退换货，专业客服在线为您解答疑问</p>
+                        </div>
+                    </div>
+                    <a href="#" class="ml-auto text-tmall text-sm flex items-center">
+                        更多 <i class="fa fa-angle-right ml-1"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="tmall-card p-4">
+                <div class="flex flex-col h-full">
+                    <h3 class="font-bold text-gray-700 mb-3">店铺优惠券</h3>
+                    <div class="space-y-2 flex-1">
+                        <div class="border border-tmall rounded p-2 flex justify-between items-center">
+                            <div>
+                                <span class="text-tmall font-bold">满199减20</span>
+                                <p class="text-xs text-gray-500">全店通用</p>
+                            </div>
+                            <button class="text-xs bg-tmall text-white px-2 py-1 rounded">领取</button>
+                        </div>
+                        <div class="border border-tmall rounded p-2 flex justify-between items-center">
+                            <div>
+                                <span class="text-tmall font-bold">满599减50</span>
+                                <p class="text-xs text-gray-500">全店通用</p>
+                            </div>
+                            <button class="text-xs bg-tmall text-white px-2 py-1 rounded">领取</button>
+                        </div>
+                        <div class="border border-tmall rounded p-2 flex justify-between items-center">
+                            <div>
+                                <span class="text-tmall font-bold">满999减100</span>
+                                <p class="text-xs text-gray-500">全店通用</p>
+                            </div>
+                            <button class="text-xs bg-tmall text-white px-2 py-1 rounded">领取</button>
+                        </div>
+                    </div>
+                    <a href="#" class="text-tmall text-xs mt-2 text-center">查看全部优惠券</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 分类导航 -->
+        <div class="tmall-card mb-6">
+            <h3 class="font-bold text-gray-700 p-4 border-b border-gray-200">商品分类</h3>
+            <div class="grid grid-cols-4 sm:grid-cols-5 md:grid-cols-8 p-2">
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-vase text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">玻璃花瓶</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-coffee text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">茶具套装</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-picture-o text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">艺术摆件</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-window-maximize text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">隔断玻璃</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-cutlery text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">餐具器皿</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-magic text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">彩色玻璃</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-shield text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">安全玻璃</span>
+                </a>
+                <a href="#" class="flex flex-col items-center p-3 hover:bg-gray-100 rounded transition-colors">
+                    <div class="w-16 h-16 rounded-full bg-primary/10 flex items-center justify-center mb-2">
+                        <i class="fa fa-wrench text-primary text-xl"></i>
+                    </div>
+                    <span class="text-sm text-center">定制服务</span>
+                </a>
+            </div>
+        </div>
+        
+        <!-- 热卖推荐 -->
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                    <span class="bg-primary text-white w-6 h-6 rounded-full flex items-center justify-center text-sm mr-2">热</span>
+                    热卖推荐
+                </h2>
+                <a href="#" class="text-primary text-sm flex items-center">
+                    查看全部 <i class="fa fa-angle-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- 商品1 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/384c511b7c40404992e7275a75f483d4.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=TRh3yUHPZqyHdwOlVHz2aVr9y%2F4%3D" 
+                             alt="手工艺术玻璃花瓶" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-tmall text-white text-xs px-2 py-1 rounded">热销</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            手工艺术玻璃花瓶 创意家居装饰 客厅插花瓶
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <span class="text-gray-500 ml-1">(238)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥298</span>
+                            <span class="text-gray-400 text-xs line-through ml-2">¥398</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品2 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/9ab371cf06ca4084a7caae087dc1f636.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=Lj5ignTBgOOSr%2F9s7WMhvWSotYs%3D" 
+                             alt="彩色玻璃窗" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            欧式彩色玻璃窗 教堂风格装饰 家居艺术玻璃
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <span class="text-gray-500 ml-1">(156)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥1599</span>
+                            <span class="text-gray-400 text-xs line-through ml-2">¥1899</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品3 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/1b5bf27bf6874fe889ea9750c8134d47.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=9gvH1cUF7g6qKkyg4Pe9I3LqUf4%3D" 
+                             alt="钢化玻璃桌面" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">新品</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            钢化玻璃桌面 耐高温 茶几餐桌面板 可定制
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="text-gray-500 ml-1">(89)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥899</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品4 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/09703343d9df47cfaf8ddb5d12da0727.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=o1H6YP7Gf%2BGIhUlnBiNclMj6PXU%3D" 
+                             alt="玻璃艺术摆件" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            现代简约玻璃艺术摆件 家居装饰品 客厅书房摆设
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <span class="text-gray-500 ml-1">(124)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥399</span>
+                            <span class="text-gray-400 text-xs line-through ml-2">¥499</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品5 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/8bde0445d05f4d1e9482fbaf2a5ed460.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=xjnxcADNt36IsozG1OC%2FwJo4fCA%3D" 
+                             alt="磨砂玻璃隔断" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            磨砂玻璃隔断 卫生间浴室屏风 客厅玄关隔断墙
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="text-gray-500 ml-1">(76)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥2499</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 新品上市 -->
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                    <span class="bg-green-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm mr-2">新</span>
+                    新品上市
+                </h2>
+                <a href="#" class="text-primary text-sm flex items-center">
+                    查看全部 <i class="fa fa-angle-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-4">
+                <!-- 商品1 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/58fd5965cb76472cadb0cafa01267965.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=e7DzmF7aElqC3eKNm7m7GUW%2BJ9A%3D" 
+                             alt="玻璃茶具套装" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">新品</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            玻璃茶具套装 耐高温 透明功夫茶具 送礼佳品
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <span class="text-gray-500 ml-1">(42)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥599</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品2 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/1c3afb337de34b3fb57c01f2d7e8c6af.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=WAUo7E6UPJShRJtgMxVeqz3J0%2FI%3D" 
+                             alt="镜面玻璃墙饰" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">新品</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            镜面玻璃墙饰 创意客厅背景墙装饰 现代简约风格
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="text-gray-500 ml-1">(28)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥799</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品3 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/5498aed27bcc4a5dbc790c9390ad1724.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=pWDp6J%2BC9wRYLMi8ZL%2FwZzq%2F51M%3D" 
+                             alt="防爆玻璃门" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">新品</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            防爆玻璃门 安全玻璃 办公室商铺玻璃门定制
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="text-gray-500 ml-1">(15)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥3699</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品4 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://p3-flow-imagex-sign.byteimg.com/tos-cn-i-a9rns2rl98/a478858b9fac4de9a377a18079656eb2.jpg~tplv-a9rns2rl98-24:720:720.image?rk3s=1fb89129&x-expires=1755230320&x-signature=bsRExJeSLMlcOj97ApNkV99dvZg%3D" 
+                             alt="玻璃果盘套装" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">新品</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            玻璃果盘套装 创意现代客厅家用 零食水果盘组合
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-half-o"></i>
+                            <span class="text-gray-500 ml-1">(36)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥459</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- 商品5 -->
+                <div class="tmall-card group">
+                    <div class="relative">
+                        <img src="https://picsum.photos/id/175/400/400" 
+                             alt="彩色玻璃吊灯" 
+                             class="w-full aspect-square object-cover transition-transform duration-300 group-hover:scale-105">
+                        <div class="absolute top-2 left-2 bg-green-500 text-white text-xs px-2 py-1 rounded">新品</div>
+                    </div>
+                    <div class="p-3">
+                        <h3 class="text-sm line-clamp-2 mb-2 h-10 group-hover:text-primary transition-colors">
+                            彩色玻璃吊灯 艺术灯饰 餐厅客厅卧室吊灯
+                        </h3>
+                        <div class="flex items-center text-yellow-400 text-xs mb-1">
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star"></i>
+                            <i class="fa fa-star-o"></i>
+                            <span class="text-gray-500 ml-1">(21)</span>
+                        </div>
+                        <div class="flex items-baseline">
+                            <span class="text-tmall font-bold">¥1299</span>
+                        </div>
+                        <button class="mt-2 w-full bg-tmall/10 hover:bg-tmall/20 text-tmall text-sm py-1.5 rounded transition-colors">
+                            加入购物车
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 品牌故事 -->
+        <div class="tmall-card mb-6 overflow-hidden">
+            <h2 class="text-xl font-bold text-gray-800 p-4 border-b border-gray-200">品牌故事</h2>
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2">
+                    <img src="https://picsum.photos/id/118/800/500" alt="红海玻璃工厂与工艺" class="w-full h-full object-cover">
+                </div>
+                <div class="md:w-1/2 p-6">
+                    <h3 class="text-lg font-bold mb-4">红海玻璃 - 匠心传承，品质之选</h3>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        红海玻璃创立于2005年，是一家专注于高品质玻璃制品设计、生产与销售的现代化企业。我们秉承"匠心精神，追求卓越"的理念，致力于为消费者提供高品质的玻璃产品。
+                    </p>
+                    <p class="text-gray-600 mb-4 leading-relaxed">
+                        十余年来，红海玻璃不断引进先进生产设备和技术，汇聚行业精英人才，建立了完善的质量管理体系，确保每一件产品都达到最高标准。我们的产品涵盖家居装饰玻璃、实用玻璃器皿、建筑安全玻璃等多个领域。
+                    </p>
+                    <p class="text-gray-600 mb-6 leading-relaxed">
+                        红海玻璃始终坚持以客户为中心，不断创新，追求卓越，努力成为玻璃制品行业的领军品牌，为消费者创造更美好的生活体验。
+                    </p>
+                    <a href="#" class="inline-block tmall-btn">了解更多</a>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 客户评价 -->
+        <div class="mb-6">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800 flex items-center">
+                    <span class="bg-blue-500 text-white w-6 h-6 rounded-full flex items-center justify-center text-sm mr-2">评</span>
+                    客户评价
+                </h2>
+                <a href="#" class="text-primary text-sm flex items-center">
+                    查看全部 <i class="fa fa-angle-right ml-1"></i>
+                </a>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <!-- 评价1 -->
+                <div class="tmall-card p-4">
+                    <div class="flex items-center mb-3">
+                        <img src="https://picsum.photos/id/64/100/100" alt="客户头像" class="w-10 h-10 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-medium">李***2</h4>
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">
+                        买的玻璃花瓶收到了，包装非常严实，没有任何损坏。花瓶做工精细，透明度高，摆在客厅非常漂亮，朋友看到都问我在哪里买的，已经推荐给他们了。
+                    </p>
+                    <div class="flex gap-1 mb-3">
+                        <img src="https://picsum.photos/id/111/100/100" alt="客户晒图" class="w-16 h-16 object-cover rounded">
+                        <img src="https://picsum.photos/id/112/100/100" alt="客户晒图" class="w-16 h-16 object-cover rounded">
+                    </div>
+                    <p class="text-gray-400 text-xs">购买了 手工艺术玻璃花瓶</p>
+                </div>
+                
+                <!-- 评价2 -->
+                <div class="tmall-card p-4">
+                    <div class="flex items-center mb-3">
+                        <img src="https://picsum.photos/id/91/100/100" alt="客户头像" class="w-10 h-10 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-medium">王***8</h4>
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star-half-o"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">
+                        茶具套装质量很好，玻璃很通透，没有气泡和瑕疵。泡茶时观赏性很强，保温效果也不错。客服态度很好，有问必答，物流也很快，总体很满意。
+                    </p>
+                    <div class="flex gap-1 mb-3">
+                        <img src="https://picsum.photos/id/113/100/100" alt="客户晒图" class="w-16 h-16 object-cover rounded">
+                    </div>
+                    <p class="text-gray-400 text-xs">购买了 玻璃茶具套装</p>
+                </div>
+                
+                <!-- 评价3 -->
+                <div class="tmall-card p-4">
+                    <div class="flex items-center mb-3">
+                        <img src="https://picsum.photos/id/26/100/100" alt="客户头像" class="w-10 h-10 rounded-full object-cover mr-3">
+                        <div>
+                            <h4 class="font-medium">张***5</h4>
+                            <div class="flex text-yellow-400 text-xs">
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                                <i class="fa fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <p class="text-gray-600 text-sm mb-2">
+                        定制的玻璃隔断非常完美，尺寸精准，安装师傅很专业，服务态度也很好。玻璃透明度高，磨砂效果恰到好处，既保证了隐私又不影响采光，非常满意。
+                    </p>
+                    <div class="flex gap-1 mb-3">
+                        <img src="https://picsum.photos/id/114/100/100" alt="客户晒图" class="w-16 h-16 object-cover rounded">
+                        <img src="https://picsum.photos/id/115/100/100" alt="客户晒图" class="w-16 h-16 object-cover rounded">
+                        <img src="https://picsum.photos/id/116/100/100" alt="客户晒图" class="w-16 h-16 object-cover rounded">
+                    </div>
+                    <p class="text-gray-400 text-xs">购买了 磨砂玻璃隔断</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 服务保障 -->
+        <div class="tmall-card mb-6">
+            <div class="grid grid-cols-2 md:grid-cols-4">
+                <div class="p-6 flex flex-col items-center text-center border-b md:border-b-0 md:border-r border-gray-200">
+                    <div class="w-12 h-12 rounded-full bg-tmall/10 flex items-center justify-center mb-3">
+                        <i class="fa fa-check-circle text-tmall text-xl"></i>
+                    </div>
+                    <h3 class="font-medium mb-1">正品保障</h3>
+                    <p class="text-gray-500 text-sm">100%正品保证</p>
+                </div>
+                <div class="p-6 flex flex-col items-center text-center border-b md:border-b-0 md:border-r border-gray-200">
+                    <div class="w-12 h-12 rounded-full bg-tmall/10 flex items-center justify-center mb-3">
+                        <i class="fa fa-truck text-tmall text-xl"></i>
+                    </div>
+                    <h3 class="font-medium mb-1">闪电发货</h3>
+                    <p class="text-gray-500 text-sm">48小时内发货</p>
+                </div>
+                <div class="p-6 flex flex-col items-center text-center border-b md:border-b-0 md:border-r border-gray-200">
+                    <div class="w-12 h-12 rounded-full bg-tmall/10 flex items-center justify-center mb-3">
+                        <i class="fa fa-refresh text-tmall text-xl"></i>
+                    </div>
+                    <h3 class="font-medium mb-1">7天无理由</h3>
+                    <p class="text-gray-500 text-sm">退换货保障</p>
+                </div>
+                <div class="p-6 flex flex-col items-center text-center">
+                    <div class="w-12 h-12 rounded-full bg-tmall/10 flex items-center justify-center mb-3">
+                        <i class="fa fa-headphones text-tmall text-xl"></i>
+                    </div>
+                    <h3 class="font-medium mb-1">专业客服</h3>
+                    <p class="text-gray-500 text-sm">全天在线服务</p>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 店铺底部导航 -->
+        <div class="tmall-card p-6 mb-6">
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-3">购物指南</h3>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-tmall transition-colors">购物流程</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">会员介绍</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">常见问题</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">联系客服</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-3">配送方式</h3>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-tmall transition-colors">配送范围</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">配送时间</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">配送费标准</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">大件配送</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-3">售后服务</h3>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-tmall transition-colors">售后政策</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">退款说明</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">取消订单</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">保修政策</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h3 class="font-bold text-gray-700 mb-3">关于我们</h3>
+                    <ul class="text-gray-500 text-sm space-y-2">
+                        <li><a href="#" class="hover:text-tmall transition-colors">品牌故事</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">工厂介绍</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">招贤纳士</a></li>
+                        <li><a href="#" class="hover:text-tmall transition-colors">联系我们</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- 页脚 -->
+    <footer class="bg-gray-700 text-white py-8">
+        <div class="container mx-auto px-4">
+            <div class="text-center mb-6">
+                <div class="flex justify-center space-x-4 mb-4">
+                    <a href="#" class="text-white hover:text-tmall transition-colors"><i class="fa fa-weibo text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-tmall transition-colors"><i class="fa fa-wechat text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-tmall transition-colors"><i class="fa fa-instagram text-xl"></i></a>
+                    <a href="#" class="text-white hover:text-tmall transition-colors"><i class="fa fa-youtube-play text-xl"></i></a>
+                </div>
+                <p class="text-gray-400 text-sm">客服热线：400-123-4567（周一至周日 9:00-22:00）</p>
+            </div>
+            <div class="border-t border-gray-600 pt-6 text-center text-gray-400 text-sm">
+                <p>© 2023 红海玻璃旗舰店 版权所有 | 营业执照 | 食品经营许可证</p>
+                <p class="mt-2">ICP备案号：沪ICP备12345678号-1 | 出版物经营许可证</p>
+                <p class="mt-2">本网站支持IPv6访问 | 消费者保障服务 | 商家资质</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- 回到顶部按钮 -->
+    <button id="backToTop" class="fixed bottom-6 right-6 bg-tmall text-white w-10 h-10 rounded-full flex items-center justify-center shadow-lg opacity-0 invisible transition-all duration-300 z-50">
+        <i class="fa fa-arrow-up"></i>
+    </button>
+
+    <!-- 天猫客服悬浮窗 -->
+    <div class="fixed bottom-6 left-6 z-50 hidden md:block">
+        <button class="bg-tmall text-white w-12 h-12 rounded-full flex items-center justify-center shadow-lg hover:bg-tmall/90 transition-colors">
+            <i class="fa fa-comments"></i>
+        </button>
+    </div>
+
+    <script>
+        // 回到顶部功能
+        const backToTopBtn = document.getElementById('backToTop');
+        
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopBtn.classList.remove('opacity-0', 'invisible');
+                backToTopBtn.classList.add('opacity-100', 'visible');
+            } else {
+                backToTopBtn.classList.remove('opacity-100', 'visible');
+                backToTopBtn.classList.add('opacity-0', 'invisible');
+            }
+        });
+        
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({
+                top: 0,
+                behavior: 'smooth'
+            });
+        });
+        
+        // 店铺公告滚动效果
+        const marquee = document.querySelector('.animate-marquee');
+        let position = 0;
+        const speed = 1;
+        const height = marquee.offsetHeight;
+        
+        function animateMarquee() {
+            position -= speed;
+            if (position < -height) {
+                position = 0;
+            }
+            marquee.style.transform = `translateY(${position}px)`;
+            requestAnimationFrame(animateMarquee);
+        }
+        
+        animateMarquee();
+        
+        // 模拟轮播图切换
+        let currentSlide = 0;
+        const totalSlides = 3;
+        
+        function nextSlide() {
+            currentSlide = (currentSlide + 1) % totalSlides;
+            // 实际项目中这里会切换轮播图
+        }
+        
+        // 每5秒切换一次轮播图
+        setInterval(nextSlide, 5000);
+    </script>
+</body>
+</html>
